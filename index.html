@@ -695,7 +695,7 @@ Aún no se ha generado ningún archivo. Suba un archivo y presione "Procesar y G
   // ---------- Descarga ----------
   // Siempre pide al usuario dónde guardar (diálogo "Guardar como"). Requiere Chrome/Edge;
   // en navegadores sin soporte cae de vuelta a la descarga normal.
-  var SAVE_PICKER_SUPPORTED = typeof window.showSaveFilePicker === 'function';
+  var SAVE_PICKER_SUPPORTED = false; // descarga normal del navegador (aparece en Descargas y en la lista de Chrome)
 
   function saveBlobWithPicker(blob, suggestedName) {
     if (SAVE_PICKER_SUPPORTED) {
@@ -715,7 +715,7 @@ Aún no se ha generado ningún archivo. Suba un archivo y presione "Procesar y G
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
     return Promise.resolve();
   }
 
